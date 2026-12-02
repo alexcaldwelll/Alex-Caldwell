@@ -21,7 +21,9 @@ Spec — docs/superpowers/specs/2026-12-02-opening-and-portfolio-design.md
 
 ## Task 3 — Publication
 
-- [ ] Push the source branch, update the README with the portfolio route, and publish the prefixed production files to the existing gh-pages branch.
-- [ ] Verify the public homepage, portfolio, Blog and direct route loading. Report the public link and any pending project URL.
+- [x] Push the source branch, update the README with the portfolio route, and publish the prefixed production files to the existing gh-pages branch.
+- [x] Verify the public homepage, portfolio, Blog and direct route loading. Report the public link and any pending project URL.
 
 Review focus — Direct portfolio visits retain styles without JavaScript. Project links use public source URLs. Dates and research status follow the supplied text. The first viewport contains the road and invitation before any scrolling. Existing city transitions and static fallbacks continue to work.
+
+Public verification passed on December 2, 2026. GitHub Pages release bf2a463 publishes source 4633bb5. Home, Portfolio, Blog and a post load without JavaScript. Desktop opening, invitation fade, portfolio navigation and styling, mobile opening and direct portfolio visits passed without browser errors.
