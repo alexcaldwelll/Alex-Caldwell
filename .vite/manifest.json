@@ -1,10 +1,6 @@
 {
-  "_blog-XuER0Aat.css": {
-    "file": "assets/blog-XuER0Aat.css",
-    "src": "_blog-XuER0Aat.css"
-  },
-  "_blog-aW-roTy8.js": {
-    "file": "assets/blog-aW-roTy8.js",
+  "_blog-C2j1x7oJ.js": {
+    "file": "assets/blog-C2j1x7oJ.js",
     "name": "blog",
     "imports": [
       "index.html"
@@ -13,18 +9,23 @@
       "assets/blog-XuER0Aat.css"
     ]
   },
+  "_blog-XuER0Aat.css": {
+    "file": "assets/blog-XuER0Aat.css",
+    "src": "_blog-XuER0Aat.css"
+  },
   "index.html": {
-    "file": "assets/index-BHfRQrVI.js",
+    "file": "assets/index-DTg6Qsmw.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "dynamicImports": [
       "src/scenes/desktop/StoryExperience.tsx",
+      "src/routes/PortfolioPage.tsx",
       "src/routes/BlogPage.tsx",
       "src/routes/BlogPostPage.tsx"
     ],
     "css": [
-      "assets/index-CESAQj0S.css"
+      "assets/index-56qhsH09.css"
     ],
     "assets": [
       "assets/seattle-scene-road-CsrxSjhi.webp",
@@ -130,27 +131,39 @@
     "src": "src/assets/road/seattle-scene-trees.webp"
   },
   "src/routes/BlogPage.tsx": {
-    "file": "assets/BlogPage-D48iox4q.js",
+    "file": "assets/BlogPage-Ko5ivGY6.js",
     "name": "BlogPage",
     "src": "src/routes/BlogPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_blog-aW-roTy8.js",
+      "_blog-C2j1x7oJ.js",
       "index.html"
     ]
   },
   "src/routes/BlogPostPage.tsx": {
-    "file": "assets/BlogPostPage-9o1CqVnz.js",
+    "file": "assets/BlogPostPage-BkLDFu29.js",
     "name": "BlogPostPage",
     "src": "src/routes/BlogPostPage.tsx",
     "isDynamicEntry": true,
     "imports": [
-      "_blog-aW-roTy8.js",
+      "_blog-C2j1x7oJ.js",
       "index.html"
     ]
   },
+  "src/routes/PortfolioPage.tsx": {
+    "file": "assets/PortfolioPage-FCzmpX1c.js",
+    "name": "PortfolioPage",
+    "src": "src/routes/PortfolioPage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ],
+    "css": [
+      "assets/PortfolioPage-CLwIUsXX.css"
+    ]
+  },
   "src/scenes/desktop/StoryExperience.tsx": {
-    "file": "assets/StoryExperience-CMnzI3SJ.js",
+    "file": "assets/StoryExperience-BBkFOPAD.js",
     "name": "StoryExperience",
     "src": "src/scenes/desktop/StoryExperience.tsx",
     "isDynamicEntry": true,
