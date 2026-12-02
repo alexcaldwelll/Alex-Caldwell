@@ -42,6 +42,10 @@ test('production HTML contains every valid route with JavaScript disabled', asyn
         await image.scrollIntoViewIfNeeded();
         expect(await image.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       }
+    } else if (path === '/portfolio') {
+      await expect(page.getByRole('heading', { name: 'Portfolio', exact: true })).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Try Cathlete' })).toBeVisible();
+      expect(await page.locator('.portfolio-page').evaluate(element => getComputedStyle(element).overflowWrap)).toBe('anywhere');
     } else {
       expect(await page.locator('.blog-page').evaluate(element => getComputedStyle(element).overflowWrap)).toBe('anywhere');
       if (path.startsWith('/blog/')) await expect(page.locator('.markdown-content')).not.toBeEmpty();

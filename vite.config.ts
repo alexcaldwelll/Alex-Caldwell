@@ -14,7 +14,7 @@ export default defineConfig({
           const { pathname, search } = new URL(request.url, 'http://localhost');
           // Serve directory indexes at the public, slashless URL before Vite's SPA fallback.
           const route = pathname.startsWith(config.base) ? '/' + pathname.slice(config.base.length) : '';
-          if (/^\/blog(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?$/.test(route) && existsSync(resolve(output, `.${route}/index.html`))) {
+          if (/^\/(?:portfolio|blog(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)?)$/.test(route) && existsSync(resolve(output, `.${route}/index.html`))) {
             request.url = `${pathname}/index.html${search}`;
           }
         }
@@ -30,7 +30,7 @@ export default defineConfig({
       async handler(html, context) {
         if (!context.server) return html;
         const { render } = await context.server.ssrLoadModule('/src/entry-server.tsx');
-        const styles = ['/src/styles/tokens.css', '/src/styles/global.css', '/src/scenes/shared/journey.css', '/src/scenes/desktop/desktop-story.css', ...((context.originalUrl ?? context.path).startsWith('/blog') ? ['/src/styles/blog.css'] : [])];
+        const styles = ['/src/styles/tokens.css', '/src/styles/global.css', '/src/scenes/shared/journey.css', '/src/scenes/desktop/desktop-story.css', ...((context.originalUrl ?? context.path).startsWith('/portfolio') ? ['/src/styles/portfolio.css'] : (context.originalUrl ?? context.path).startsWith('/blog') ? ['/src/styles/blog.css'] : [])];
         const markup = await render(context.originalUrl ?? context.path);
         return html.replace('<div id="root"></div>', () => `<div id="root">${markup}</div>`).replace('</head>', () => `${styles.map(path => `<link rel="stylesheet" href="${path}">`).join('')}</head>`);
       },

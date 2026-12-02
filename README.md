@@ -1,8 +1,8 @@
 # Alexandra — Personal Website
 
-A personal website and Markdown blog. Home follows a yellow pencil from an empty road through Seattle, Charleston, Washington, DC, and Nashville, where it stops at unfinished Broadway. On eligible desktop browsers, scroll drives the camera, drawing reveals, and plane transitions. The same artwork is available as stills on mobile, with reduced motion, without JavaScript, or if the desktop preview cannot initialize.
+A personal website, project portfolio, and Markdown blog. Home follows a yellow pencil from an empty road through Seattle, Charleston, Washington, DC, and Nashville, where it stops at unfinished Broadway. On eligible desktop browsers, scroll drives the camera, drawing reveals, and plane transitions. The same artwork is available as stills on mobile, with reduced motion, without JavaScript, or if the desktop preview cannot initialize.
 
-The live story uses React, TypeScript, Vite, layered WebP artwork, and a small Canvas 2D road renderer. The existing blog uses React view transitions for navigation and shared post titles.
+The live story uses React, TypeScript, Vite, layered WebP artwork, and a small Canvas 2D road renderer. The portfolio brings together projects, research, and leadership with verified public source and demo links. The existing blog uses React view transitions for navigation and shared post titles.
 
 ## Develop and check
 
@@ -26,7 +26,7 @@ npx playwright install --with-deps chromium
 npm run test:e2e
 ```
 
-The build emits complete HTML for `/`, `/blog`, and every valid Markdown post, listed in `dist/prerender-paths.json`. It then removes its temporary server bundle. `dist/` is generated and excluded from source commits. GitHub Pages publishes a copy of its contents on the `gh-pages` branch. Production checks serve the actual built HTML on an isolated temporary port and verify no-JavaScript reading, initial styles, delayed hydration, and literal authored dollar sequences.
+The build emits complete HTML for `/`, `/portfolio`, `/blog`, and every valid Markdown post, listed in `dist/prerender-paths.json`. It then removes its temporary server bundle. `dist/` is generated and excluded from source commits. GitHub Pages publishes a copy of its contents on the `gh-pages` branch. Production checks serve the actual built HTML on an isolated temporary port and verify no-JavaScript reading, initial styles, delayed hydration, and literal authored dollar sequences.
 
 The default browser suite starts Vite on port **5188** and checks the real drawing edge, scroll order and reversal, inter-city flights, clinic replacement, unfinished ending, and static fallback. The optional installed-Chrome check samples the final city compositions at 1440 and 1024 pixels.
 
@@ -79,7 +79,7 @@ The 20 staged WebP files total **2,748,690 bytes**. The opening road is 59,978 b
 
 ## GitHub Pages and Vercel
 
-The GitHub Pages site is published from the generated files on the `gh-pages` branch. Build the reviewed source revision with `VITE_BASE_PATH=/Alex-Caldwell/ npm run build`. The environment variable gives the client, prerendered pages, and media the same repository path. Publish the contents of `dist/` at the branch root with an empty `.nojekyll` file. [Public website](https://alexcaldwelll.github.io/Alex-Caldwell/)
+The GitHub Pages site is published from the generated files on the `gh-pages` branch. Build the reviewed source revision with `VITE_BASE_PATH=/Alex-Caldwell/ npm run build`. The environment variable gives the client, prerendered pages, and media the same repository path. Publish the contents of `dist/` at the branch root with an empty `.nojekyll` file. [Public website](https://alexcaldwelll.github.io/Alex-Caldwell/) · [Portfolio](https://alexcaldwelll.github.io/Alex-Caldwell/portfolio/)
 
 Push reviewed work to a feature branch and open a pull request. GitHub Actions runs lockfile installation, lint, strict types, unit tests, asset checks, the production build, bundle budgets and portable Chromium checks. The workflow uses read-only repository access, pinned official actions and Node 24.
 
@@ -93,7 +93,7 @@ Once Vercel is connected, feature branch commits can produce previews and commit
 DEPLOYMENT_URL=https://your-preview.vercel.app npm run test:e2e -- tests/e2e/deployment-smoke.spec.ts
 ```
 
-The hosted test checks Home's opening poster and story, the Blog index and a linked post with JavaScript disabled. It skips when `DEPLOYMENT_URL` is unset. Run the same test against GitHub Pages with its full project URL.
+The hosted test checks Home's opening poster and story, the Portfolio page, the Blog index and a linked post with JavaScript disabled. It skips when `DEPLOYMENT_URL` is unset. Run the same test against GitHub Pages with its full project URL.
 
 The live dependency audit currently reports a development-only minimatch advisory ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)) through the lint stack. The reviewed advisory affects versions `>=7.0.0 <11.0.1`; npm's latest 10.x is 10.2.6, while upstream lint packages require 10.x. No compatible patched backport was available at verification. Current lint globs are repository-authored constants; minimatch is absent from the shipped browser bundles. A major transitive override has not been forced. Recheck upstream support before release.
 

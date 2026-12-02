@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { MarkdownContent } from '../../src/components/blog/MarkdownContent';
 import { BlogCard } from '../../src/components/blog/BlogCard';
 import { AppRoutes } from '../../src/AppLayout';
+import { PortfolioPage } from '../../src/routes/PortfolioPage';
 import { BlogPage } from '../../src/routes/BlogPage';
 import { BlogPostPage } from '../../src/routes/BlogPostPage';
 afterEach(cleanup);
@@ -22,13 +23,13 @@ it('renders long titles and excerpts without requiring a cover', () => {
   expect(container.querySelector('.blog-card')).not.toBeNull();
 });
 it('renders a useful not-found state for an unknown post', async () => {
-  render(<MemoryRouter initialEntries={['/blog/unknown']}><AppRoutes pages={{ BlogPage, BlogPostPage }} /></MemoryRouter>);
+  render(<MemoryRouter initialEntries={['/blog/unknown']}><AppRoutes pages={{ PortfolioPage, BlogPage, BlogPostPage }} /></MemoryRouter>);
   expect(await screen.findByRole('heading', { name: 'Post not found' })).toBeDefined();
   expect(screen.getByRole('link', { name: 'Back to Blog' }).getAttribute('href')).toBe('/blog');
 });
 
 it('renders the sample reader at its stable URL', async () => {
-  render(<MemoryRouter initialEntries={['/blog/first-note']}><AppRoutes pages={{ BlogPage, BlogPostPage }} /></MemoryRouter>);
+  render(<MemoryRouter initialEntries={['/blog/first-note']}><AppRoutes pages={{ PortfolioPage, BlogPage, BlogPostPage }} /></MemoryRouter>);
   expect(await screen.findByRole('heading', { name: 'A first note — sample post' })).toBeDefined();
   expect(screen.getByText('sample post', { selector: 'strong' })).toBeDefined();
 });

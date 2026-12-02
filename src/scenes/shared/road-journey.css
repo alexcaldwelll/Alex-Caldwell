@@ -126,7 +126,21 @@
   clip-path: inset(50%);
   padding: 0;
 }
-@media (max-width: 63.99rem), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .road-opening { min-height: 0; }
-  .opening-road { width: 100%; }
+
+.scroll-invitation {
+  position: absolute;
+  z-index: 5;
+  bottom: 1.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .6rem 1rem;
+  border-radius: 2rem;
+  background: #faf6eeeb;
+  color: var(--color-ink);
+  font-size: .9rem;
+  white-space: nowrap;
+  pointer-events: none;
 }
+.scroll-invitation span { margin-left: .5rem; }
+.road-stage .scroll-invitation { bottom: 7.5rem; }

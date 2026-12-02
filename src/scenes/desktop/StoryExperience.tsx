@@ -1,6 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import type { StoryCanvasProps } from "./StoryCanvas";
-import { OpeningPoster } from "./OpeningPoster";
 import { RoadPencil } from "../shared/RoadPencil";
 import { LANDSCAPES, type Landscape } from "./landscapes";
 import { drawRoad } from "./drawRoad";
@@ -95,6 +94,7 @@ export default function StoryExperience({ onContextFailure }: StoryCanvasProps) 
 
     const nodes = Array.from(stage.querySelectorAll<HTMLElement>(".city-landscape"));
     const title = stage.querySelector<HTMLElement>(".road-location")!;
+    const invitation = stage.querySelector<HTMLElement>(".scroll-invitation")!;
     const pencil = stage.querySelector<SVGElement>(".travel-pencil")!;
     const plane = stage.querySelector<SVGElement>(".road-plane")!;
     const survivor = stage.querySelector<HTMLImageElement>(".landscape-survivor")!;
@@ -115,6 +115,8 @@ export default function StoryExperience({ onContextFailure }: StoryCanvasProps) 
       const range = Math.max(1, bounds.height - height);
       const progress = clamp(-bounds.top / range);
       const t = progress * total;
+      invitation.style.opacity = String(1 - ease(t / .5));
+      invitation.hidden = t >= .5;
       const next = chapters.findIndex(chapter => t < chapter.start);
       const index = next < 0 ? chapters.length - 1 : next - 1;
       const chapter = chapters[index];
@@ -185,11 +187,10 @@ export default function StoryExperience({ onContextFailure }: StoryCanvasProps) 
     };
   }, [onContextFailure]);
 
-  return <>
-    <OpeningPoster />
-    <div ref={worldRef} className="road-world" style={{ "--story-height": `${100 * (total + 1)}svh` } as CSSProperties}>
+  return <div ref={worldRef} className="road-world" style={{ "--story-height": `${100 * (total + 1)}svh` } as CSSProperties}>
       <div ref={stageRef} className="road-stage">
         <canvas ref={canvasRef} aria-hidden="true" />
+        <p className="scroll-invitation">Scroll through my life <span aria-hidden="true">↓</span></p>
         <p className="road-location" aria-hidden="true" />
         <nav className="road-cities" aria-label="Jump to a city">
           {chapters.map(chapter => <a key={chapter.id} href={`#${chapter.id}`}>{chapter.name}</a>)}
@@ -209,6 +210,5 @@ export default function StoryExperience({ onContextFailure }: StoryCanvasProps) 
           <path d="M97 31c0 3-4 5-10 5H62L39 62H28l14-26H20L9 45H2l5-13-5-13h7l11 9h22L28 2h11l23 26h25c6 0 10 1 10 3Z" />
         </svg>
       </div>
-    </div>
-  </>;
+    </div>;
 }

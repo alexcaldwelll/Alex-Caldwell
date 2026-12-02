@@ -32,8 +32,11 @@ test("canvas initialization failure keeps the illustrated story and Blog availab
 
 test("the empty-road opening and Seattle load without fetching later drawing layers", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".opening-road img")).toHaveAttribute("src", /seattle-scene-road/);
-  await expect(page.locator(".opening-pencil")).toBeVisible();
+  await expect(page.locator(".road-world")).toHaveAttribute("data-chapter", "seattle");
+  await expect(page.locator(".road-opening")).toHaveCount(0);
+  await expect(page.locator(".road-stage .travel-pencil")).toBeVisible();
+  await expect(page.getByText("Scroll through my life")).toBeInViewport();
+  expect(await page.locator(".road-world").evaluate(node => node.getBoundingClientRect().top)).toBeLessThan(140);
   await expect(page.locator(".road-plane")).toBeHidden();
   await expect(layers(page, "seattle")).toHaveCount(1);
   await expect(page.locator(".nashville-landscape img[src]")).toHaveCount(0);

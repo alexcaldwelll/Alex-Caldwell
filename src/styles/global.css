@@ -44,6 +44,7 @@ a {
 
 .site-header nav {
   display: flex;
+  flex-wrap: wrap;
   gap: clamp(1rem, 3vw, 2rem);
 }
 
