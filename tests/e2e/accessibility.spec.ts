@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('keyboard navigation exposes focus and moves between Home and Blog', async ({ page }) => {
+test('keyboard navigation exposes focus and moves through Portfolio and Blog', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.keyboard.press('Tab');
@@ -9,6 +9,11 @@ test('keyboard navigation exposes focus and moves between Home and Blog', async 
   await expect(page.locator('#main-content')).toBeFocused();
   await page.goto('/');
   for (let i = 0; i < 4; i++) await page.keyboard.press('Tab');
+  const portfolio = page.getByRole('navigation').getByRole('link', { name: 'Portfolio' });
+  await expect(portfolio).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Portfolio', exact: true })).toBeVisible();
+  await page.keyboard.press('Tab');
   const blog = page.getByRole('navigation').getByRole('link', { name: 'Blog' });
   await expect(blog).toBeFocused();
   expect(await blog.evaluate(element => getComputedStyle(element).outlineStyle)).toBe('solid');

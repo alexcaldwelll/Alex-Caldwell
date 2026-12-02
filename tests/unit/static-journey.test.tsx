@@ -11,10 +11,10 @@ it('renders all chapters in order with accessible local posters and no canvas', 
   expect(container.querySelector('.story-chapter p')).toBeNull();
   expect(container.querySelectorAll('[data-faith-visible="true"]')).toHaveLength(3);
 });
-it('opens with only a pencil before the journey', () => {
+it('opens with the road, pencil and scroll invitation', () => {
   const { container } = render(<HomePage />);
   const opening = container.querySelector('.story-opening');
-  expect(opening?.textContent).toBe('');
+  expect(opening?.textContent).toBe('Scroll through my life ↓');
   expect(opening?.querySelector('img')?.alt).toMatch(/yellow pencil/i);
   expect(screen.queryByText(/welcome/i)).toBeNull();
 });

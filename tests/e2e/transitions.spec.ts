@@ -57,7 +57,7 @@ test('an actually suspended Blog route reveals content and unsupported browsers 
   });
   await page.goto('/', { waitUntil: 'networkidle' });
   await page.getByRole('navigation').getByRole('link', { name: 'Blog' }).click();
-  await expect(page.getByRole('status')).toHaveText('Loading notes…');
+  await expect(page.getByRole('status')).toHaveText('Loading…');
   release();
   await expect(page.getByRole('heading', { name: 'Blog', exact: true })).toBeVisible();
   await expect(page.getByRole('status')).toHaveCount(0);

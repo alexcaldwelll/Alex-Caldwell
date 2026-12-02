@@ -14,6 +14,7 @@ export function OpeningPoster() {
         />
         <RoadPencil className="travel-pencil opening-pencil" />
       </div>
+      <p className="scroll-invitation">Scroll through my life <span aria-hidden="true">↓</span></p>
     </div>
   );
 }

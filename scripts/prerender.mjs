@@ -13,7 +13,7 @@ try {
   await writeFile('dist/prerender-paths.json', JSON.stringify(paths));
   for (const path of paths) {
     // The initial lazy reader needs its stylesheet before JavaScript (or without it).
-    const route = path === '/blog' ? 'src/routes/BlogPage.tsx' : path.startsWith('/blog/') ? 'src/routes/BlogPostPage.tsx' : 'src/main.tsx';
+    const route = path === '/portfolio' ? 'src/routes/PortfolioPage.tsx' : path === '/blog' ? 'src/routes/BlogPage.tsx' : path.startsWith('/blog/') ? 'src/routes/BlogPostPage.tsx' : 'src/main.tsx';
     const styles = new Set();
     const visit = key => {
       const chunk = manifest[key];
